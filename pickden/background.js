@@ -30,7 +30,9 @@ const DEFAULTS = {
   widgetCols: 2,
   /* 会甩脱手的工牌（合并 PickScribe / Plus PRO 的工牌） */
   badgeOn: true,
-  badgeSound: false
+  badgeSound: false,
+  /* 猫窝自己的强调色：red / orange / cyan / violet */
+  accent: 'red'
 };
 
 const EMPTY_STATE = {
