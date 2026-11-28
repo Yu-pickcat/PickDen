@@ -1,13 +1,18 @@
 ﻿{
   "manifest_version": 3,
   "name": "PickDen 猫窝 — Pickcat 三合一增强套件",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "在 Pickcat 帖子编辑页注入类 Word 的可视化富文本编辑器（Markdown 双向实时同步、复用站点原生图标、粘贴净化、整站鸿蒙字体），并提供 AI 写作助手与 AI 排版（把整篇正文整理成规范 Markdown）；在帖子详情页注入 AI 总结面板与 AI 回帖助手（支持 DeepSeek / 豆包 / 通义 / Kimi / 智谱 / 硅基流动 / OpenRouter / 本地 Ollama 等 OpenAI 兼容模型）；在信息流里点击帖子直接以浮层预览详情、不切换页面；在用户主页「等级成长」弹窗显示能力 / 责任 / 爱三维度及社区熟悉度进度；并将社区站内通知转为 Windows 系统通知推送。",
   "icons": {
     "16": "icons/icon16.png",
+    "24": "icons/icon24.png",
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
+    "64": "icons/icon64.png",
+    "96": "icons/icon96.png",
+    "128": "icons/icon128.png",
+    "192": "icons/icon192.png",
+    "256": "icons/icon256.png"
   },
   "permissions": ["storage", "notifications", "alarms"],
   "host_permissions": ["https://pickcat.dao3.fun/*", "https://cdsq.dao3.fun/*"],
@@ -131,9 +136,14 @@
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
+      "24": "icons/icon24.png",
       "32": "icons/icon32.png",
       "48": "icons/icon48.png",
-      "128": "icons/icon128.png"
+      "64": "icons/icon64.png",
+      "96": "icons/icon96.png",
+      "128": "icons/icon128.png",
+      "192": "icons/icon192.png",
+      "256": "icons/icon256.png"
     }
   },
   "options_ui": {
