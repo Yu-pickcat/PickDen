@@ -1,6 +1,6 @@
 /* 增强层设置 · 并入底座设置页（原 Plus / PRO 功能 + 工坊主题） */
 const KEY = 'pdPlus';
-const DEFAULTS = { bg: '', mask: true, cursor: 'default', hideCat: true, shortcuts: true, glass: true, theme: 'none' };
+const DEFAULTS = { bg: '', mask: true, cursor: 'default', hideCat: true, shortcuts: true, theme: 'none' };
 const CURSORS = [
   ['default', '默认（站点原样）'],
   ['style1', '指针 · 款式一'],
@@ -20,14 +20,12 @@ let cfg = Object.assign({}, DEFAULTS);
 function paint() {
   $('boostBg').value = cfg.bg || '';
   $('boostMask').checked = !!cfg.mask;
-  $('boostGlass').checked = !!cfg.glass;
   $('boostHideCat').checked = !!cfg.hideCat;
   $('boostShortcuts').checked = !!cfg.shortcuts;
   $('boostCursor').value = cfg.cursor || 'default';
   $('boostTheme').value = cfg.theme || 'none';
   const on = [
     cfg.bg && '背景',
-    cfg.glass && '玻璃',
     cfg.shortcuts && '入口',
     cfg.hideCat && '藏猫',
     cfg.cursor !== 'default' && '指针',
@@ -66,7 +64,7 @@ function init() {
     save({ bg: '' });
   });
   $('boostMask').addEventListener('change', (e) => save({ mask: e.target.checked }));
-  $('boostGlass').addEventListener('change', (e) => save({ glass: e.target.checked }));
+  
   $('boostHideCat').addEventListener('change', (e) => save({ hideCat: e.target.checked }));
   $('boostShortcuts').addEventListener('change', (e) => save({ shortcuts: e.target.checked }));
   $('boostCursor').addEventListener('change', (e) => save({ cursor: e.target.value }));
