@@ -284,7 +284,7 @@
   min-width: 0;
   min-height: 0;
   padding: 14px;
-  border: 0;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
   border-radius: 8px;
   background: var(--ui-bg-elevated, #ffffff);
   overflow: hidden;
@@ -1494,31 +1494,3 @@
   max-width: none;
   max-height: none;
 }
-/* ---------- 木鱼：点一下敲一声 ---------- */
-
-.pcw-woodfish {
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.pcw-woodfish-btn {
-  width: 100%;
-  min-height: 66px;
-  border: 1px solid var(--ui-border-muted, #e6e6e6);
-  border-radius: 14px;
-  background: var(--ui-bg-elevated, #f5f5f5);
-  color: var(--ui-text-highlighted, #222222);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: .06em;
-  cursor: pointer;
-  transition: transform .12s ease, box-shadow .12s ease;
-}
-
-.pcw-woodfish-btn:active { transform: scale(.96); }
-.pcw-woodfish-btn.is-hit { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-primary, #fa322d) 32%, transparent); }
-
-.pcw-woodfish-count { color: var(--ui-text-muted, #767676); font-size: 12px; }
-.pcw-woodfish-count b { color: var(--ui-text-highlighted, #222222); font-variant-numeric: tabular-nums; }
