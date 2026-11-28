@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>PickDen 猫窝 · 设置</title>
+<link rel="stylesheet" href="ui.css">
+<script src="shell.js"></script>
+<style>
+  body { padding: 22px 24px 34px; }
+  .wrap { max-width: min(1080px, 92vw); margin: 0 auto; }
+
+  header {
+    position: relative;
+    isolation: isolate;
+    display: flex; align-items: center; gap: 11px;
+    margin-bottom: 13px; padding: 14px 17px;
+    background: var(--surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  header img { position: relative; width: 46px; height: 46px; border-radius: var(--r-icon); }
+  h1 { position: relative; margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.015em; }
+  .sub { position: relative; color: var(--faint); font-size: 11.5px; margin-top: 1px; }
+  .sub a.repo { color: var(--muted); text-decoration: none; transition: color .16s var(--ease); }
+  .sub a.repo:hover { text-decoration: underline; color: var(--brand); }
+  .card { padding: 17px 19px; margin-bottom: 13px; }
+
+  .diag { font-size: 12.5px; line-height: 2; color: var(--ink-2); }
+  .diag .k { color: var(--faint); margin-right: 7px; }
+  .diag b { font-weight: 600; }
+
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+  .note { font-size: 12.5px; line-height: 1.95; color: var(--muted); }
+  .note b { color: var(--ink); font-weight: 600; }
+  .note-row { padding: 3px 0; }
+
+  .dnd { display: none; align-items: center; gap: 8px; padding: 3px 0 11px; color: var(--muted); font-size: 12px; }
+  .dnd.show { display: flex; }
+
+  .kw {
+    width: 100%; max-width: 430px; padding: 8px 12px;
+    border: 1px solid var(--line); border-radius: var(--r-ctl);
+    background: var(--surface-solid); color: var(--ink);
+    font: inherit; font-size: 12.5px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .06);
+    transition: border-color .16s var(--ease), box-shadow .16s var(--ease);
+  }
+  .kw::placeholder { color: var(--faint); }
+  .kw:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+
+  .upd-line { display: flex; align-items: center; }
+  .upd-status { line-height: 1.6; }
+  .upd-status.new { color: var(--ink); font-weight: 600; }
+  .upd-status.bad { color: var(--signal); }
+
+  .foot { margin-top: 16px; }
+
+  .beta-tag {
+    display: inline-block; vertical-align: 2px; margin-left: 6px;
+    padding: 1px 7px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 600; letter-spacing: .02em;
+    color: var(--brand); background: var(--brand-soft);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icons/hot.svg" alt="">
+    <div>
+      <h1>设置</h1>
+      <div class="sub">PickDen 猫窝 <span id="ver"></span> · <a class="repo" href="https://github.com/Yu-pickcat/PickDen" target="_blank" rel="noopener">GitHub 仓库</a></div>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="sec-title">检查</div>
+    <div class="row row-col">
+      <div class="row-label">多久查一次</div>
+      <div class="row-desc">间隔越短越及时，也越费流量；30 秒是浏览器允许的最快速度</div>
+      <div class="seg seg-fill" id="intervalSeg">
+        <button type="button" data-v="0.5">30 秒</button>
+        <button type="button" data-v="1">1 分钟</button>
+        <button type="button" data-v="3">3 分钟</button>
+        <button type="button" data-v="5">5 分钟</button>
+        <button type="button" data-v="10">10 分钟</button>
+        <button type="button" data-v="30">半小时</button>
+      </div>
+    </div>
+    <div class="row row-col">
+      <div class="row-label">检查方式</div>
+      <div class="row-desc" id="modeDesc">智能：你开着 Pickcat 页面就直接读它；没开就直连接口</div>
+      <div class="inline-line">
+        <div class="seg" id="modeSeg">
+          <button type="button" data-v="smart">智能</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="modeOther">其他方式…</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">站点外观 <span class="beta-tag">测试版</span></div>
+    <div class="row">
+      <div>
+        <div class="row-label">Pickcat 网页跟着一起换</div>
+        <div class="row-desc">只动圆角、桌面悬浮顶栏和打开动效；配色、模糊、手机底栏、头像图片全部保持官网原样，关掉一个开关就完全回到原站</div>
+      </div>
+      <div class="switch" id="swSiteSkin"><div class="knob"></div></div>
+    </div>
+    <div class="row row-col">
+      <div class="row-label">卡片圆角</div>
+      <div class="row-desc">只动圆角，配色一个值不改；卡片 28（可选 24/32），浮窗同级、顶栏 22、输入 12、卡内小块 16；头像和图片不碰</div>
+      <div class="seg" id="radiusSeg">
+        <button type="button" data-v="24">24</button>
+        <button type="button" data-v="28">28</button>
+        <button type="button" data-v="32">32</button>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <div class="row-label">全直角</div>
+        <div class="row-desc">输入框、卡片、表格、入口按钮一起收平；头像和图片仍然不动</div>
+      </div>
+      <div class="switch" id="swSquare"><div class="knob"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">小组件 <span class="beta-tag">新</span></div>
+    <div class="row">
+      <div>
+        <div class="row-label">网页右边挂一栏小组件</div>
+        <div class="row-desc">合并自 PickScribe 的信息流右栏、Pickcat Plus PRO 的组件抽屉：天气、未读通知、信息流速览、倒数日、便签、待办、木鱼、发帖热力图、我的数据、快捷入口。整栏挂在自己的层里，不动站点结构；关掉就整栏消失，页面回到原样</div>
+      </div>
+      <div class="switch" id="swWidgets"><div class="knob"></div></div>
+    </div>
+    <div class="row row-col">
+      <div class="row-label">默认几列</div>
+      <div class="row-desc">两列更紧凑，一列字更大；网页上还能用栏头的按钮随时切，拖动手柄可以排序</div>
+      <div class="seg" id="colsSeg">
+        <button type="button" data-v="1">一列</button>
+        <button type="button" data-v="2">两列</button>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="btn btn-ghost btn-sm" id="resetBoard">恢复默认布局</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">工牌</div>
+    <div class="row">
+      <div>
+        <div class="row-label">网页左边挂一块工牌</div>
+        <div class="row-desc">合并自 PickScribe 的工牌和 Plus PRO 的翻面主题：拖慢了松手会摆回去，甩过 1500px/s 会脱手飞出去、撞墙反弹，停下后点「挂回」重新系上；连续 7 天发主题帖会挂一枚小鱼干</div>
+      </div>
+      <div class="switch" id="swBadgeCard"><div class="knob"></div></div>
+    </div>
+    <div class="row">
+      <div>
+        <div class="row-label">甩动风声</div>
+        <div class="row-desc">默认关闭；打开后摆到速度峰值才响一声，两次至少隔 220ms，声音是 WebAudio 现场合成的，不占包体</div>
+      </div>
+      <div class="switch" id="swBadgeSound"><div class="knob"></div></div>
+    </div>
+  </div>
+
+  <div class="mask" id="modeMask">
+    <div class="sheet">
+      <div class="sheet-title">自己排读取顺序</div>
+      <button type="button" class="opt pick" data-v="page">
+        <b>只读已开页面</b>
+        <small>只读你自己打开的那个 Pickcat 页面，一个都不新建；没开就算这一步没成</small>
+        <span class="pick-mark"><i class="ord"></i></span>
+      </button>
+      <button type="button" class="opt pick" data-v="direct">
+        <b>只直连</b>
+        <small>什么页面都不开，最省资源；读不到（比如登录 Cookie 带不上）就算这一步没成</small>
+        <span class="pick-mark"><i class="ord"></i></span>
+      </button>
+      <button type="button" class="opt pick" data-v="window">
+        <b>后台页兜底</b>
+        <small>用最小化的后台小窗读，最稳，但会占一个后台窗口</small>
+        <span class="pick-mark"><i class="ord"></i></span>
+      </button>
+      <div class="sheet-tip">勾几个就按勾的先后依次试；三个全勾上就等同于「智能」。</div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost btn-sm" id="modeBack">返回智能</button>
+        <button type="button" class="btn btn-primary btn-sm" id="modeApply">用这套顺序</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">提醒</div>
+    <div class="row">
+      <div>
+        <div class="row-label">桌面通知</div>
+        <div class="row-desc">显示谁赞了你、回复了什么</div>
+      </div>
+      <div class="switch" id="swNotify"><div class="knob"></div></div>
+    </div>
+    <div id="notifyDeps">
+    <div class="row row-col">
+      <div class="row-label">通知里最多列几条</div>
+      <div class="row-desc">消息多的时候只列最近的，其余写「还有 N 条」</div>
+      <div class="seg seg-fill" id="maxSeg">
+        <button type="button" data-v="1">1 条</button>
+        <button type="button" data-v="2">2 条</button>
+        <button type="button" data-v="3">3 条</button>
+        <button type="button" data-v="4">4 条</button>
+        <button type="button" data-v="5">5 条</button>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <div class="row-label">图标上显示未读数字</div>
+        <div class="row-desc">默认关闭，未读靠图标右下角那块变红提示；打开会盖住一部分图标</div>
+      </div>
+      <div class="switch" id="swBadge"><div class="knob"></div></div>
+    </div>
+    <div class="row">
+      <div class="row-label">通知带提示音</div>
+      <div class="switch" id="swSound"><div class="knob"></div></div>
+    </div>
+    <div class="sub-title">哪些消息要弹通知</div>
+    <div class="row">
+      <div>
+        <div class="row-label">提到我的（@）</div>
+        <div class="row-desc">帖子里、作品评论里点到了你的名字</div>
+      </div>
+      <div class="check" id="swMention"></div>
+    </div>
+    <div class="row">
+      <div>
+        <div class="row-label">回复我的</div>
+        <div class="row-desc">有人回复你的帖子、评论你的作品、回你的作品评论</div>
+      </div>
+      <div class="check" id="swReply"></div>
+    </div>
+    <div class="row">
+      <div>
+        <div class="row-label">收到的赞</div>
+        <div class="row-desc">帖子、作品、评论被点赞</div>
+      </div>
+      <div class="check" id="swLike"></div>
+    </div>
+    <div class="row">
+      <div>
+        <div class="row-label">新增关注</div>
+        <div class="row-desc">有人关注你，点通知直接进对方主页</div>
+      </div>
+      <div class="check" id="swFollow"></div>
+    </div>
+    <div class="row">
+      <div>
+        <div class="row-label">系统通知</div>
+        <div class="row-desc">管理通知、等级认证、申诉结果、关注帖动态</div>
+      </div>
+      <div class="check" id="swSystem"></div>
+    </div>
+    <div class="row row-col">
+      <div class="row-label">关注关键词</div>
+      <div class="row-desc">标题、摘要或作者名里出现这些词就一定弹，无视上面的开关；用逗号隔开，最多 10 个</div>
+      <input class="kw" id="kwInput" type="text" placeholder="比如：我的连载帖, 某个作者">
+    </div>
+    <div class="row">
+      <div class="row-label">免打扰时段</div>
+      <div class="switch" id="swDnd"><div class="knob"></div></div>
+    </div>
+    <div class="dnd" id="dndBox">
+      <input type="time" id="dndStart"><span>到</span><input type="time" id="dndEnd"><span>不弹通知</span>
+    </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">后台体检</div>
+    <div class="diag" id="diag">读取中…</div>
+    <div class="btns">
+      <button class="btn btn-ghost" id="checkNow">立即检查</button>
+      <button class="btn btn-ghost" id="openSite">打开 Pickcat</button>
+      <button class="btn btn-ghost" id="openWelcome">查看引导页</button>
+      <button class="btn btn-danger" id="closeHelper">关掉后台页面</button>
+    </div>
+    <div class="tail">
+      <button class="mini" id="test">发一条测试通知</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">关掉网页还能收到吗</div>
+    <div class="note">
+      <b>关掉 Pickcat 标签页：能。</b>检查跑在浏览器自己的定时任务里，跟网页开没开无关。<br>
+      <b>关掉浏览器窗口、进程还在后台：能。</b>要在 Chrome 设置里打开「关闭浏览器后继续运行后台应用」。<br>
+      <b>完全退出浏览器：不能。</b>浏览器进程没了，插件也停。
+    </div>
+    <div class="btns">
+      <button class="btn btn-ghost" id="closedTest">关掉所有 Pickcat 页面后测试</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">版本与更新</div>
+    <div class="row row-col">
+      <div class="row-label">当前版本 <b id="verNow"></b></div>
+      <div class="row-desc upd-line"><span class="dot" id="updDot"></span><span class="upd-status" id="updStatus">解压加载的扩展不会自动更新，可以在这里手动查一次</span></div>
+      <div class="btns" style="margin-top:10px">
+        <button class="btn btn-ghost" id="checkUpdate">检查更新</button>
+        <button class="btn btn-primary" id="goDownload" style="display:none">去下载新版</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">这个窝里的东西从哪来</div>
+    <div class="note">
+      <div class="note-row"><b>通知 + 站点皮肤</b>：猫窝自己的基座，从早期版本一路改到现在，通知那条链路一步没挪。</div>
+      <div class="note-row"><b>工牌、右栏小组件</b>：照着 PickScribe 4.3.0 的手感重做，功能对得上，代码是自己写的。</div>
+      <div class="note-row"><b>磨砂玻璃、翻面换主题、木鱼组件</b>：取自 Pickcat Plus PRO 的方向。</div>
+      <div class="note-row"><b>设置分区、更新检查、开发者模式</b>：参考 Pickcat Plus 的做法。</div>
+      <div class="note-row">三套都是非官方、开源的社区作品，各归各的作者：</div>
+      <div class="note-row">
+        <a class="repo" href="https://github.com/GrantPome/PickScribe" target="_blank" rel="noopener">PickScribe</a> ·
+        <a class="repo" href="https://github.com/lszh2012/Pickcat-Plus" target="_blank" rel="noopener">Pickcat Plus</a> ·
+        <a class="repo" href="https://github.com/Helencpu/pickcat-plus-liquid-glass" target="_blank" rel="noopener">Pickcat Plus PRO</a>
+      </div>
+      <div class="note-row">装了这个，就别再叠装上面三个：同一件事做两遍会互相抢位置。检测到它们时的提示见 README。</div>
+    </div>
+  </div>
+
+  <div class="byline foot">
+    <span>作者 <a class="repo" href="https://pickcat.dao3.fun/profile/01a101ad-91a6-7def-9134-a1b7ebe27c2b" target="_blank" rel="noopener"><b>羽Yu</b></a></span>
+    <span>项目仓库 <a class="repo" href="https://github.com/Yu-pickcat/PickDen" target="_blank" rel="noopener">github.com/Yu-pickcat/PickDen</a></span>
+    <span>只在本机读取，不保存密码</span>
+  </div>
+</div>
+<script src="options.js"></script>
+</body>
+</html>
