@@ -41,7 +41,7 @@
 
   // ============================ 1. 运行状态 ============================
 
-  let layout = 'grid';       // 当前排列方式：grid | list
+  let layout = 'list';       // 当前排列方式：grid | list（默认沿用站点原单列）
   let observer = null;       // DOM 变化看护
   let syncTimer = null;      // 合并高频 DOM 变化
   let filter = { keywords: [], authors: [] };  // 当前过滤规则
@@ -181,7 +181,7 @@
   }
 
   function applyLayout(value) {
-    layout = value === 'list' ? 'list' : 'grid';
+    layout = value === 'grid' ? 'grid' : 'list';
     sync();
   }
 
