@@ -13,6 +13,37 @@
     <button id="openForum" class="brand-link" type="button" title="打开 PICKCAT 论坛">论坛</button>
   </div>
 
+  <!-- ================= 消息中心 ================= -->
+  <section class="mc">
+    <div class="stat">
+      <div class="stat-line">
+        <div class="num" id="unread">–</div>
+        <div class="unit">条未读</div>
+        <div class="tag" id="tag">读取中</div>
+      </div>
+      <div class="meta" id="meta">正在读取站内未读…</div>
+      <div class="meta err" id="err"></div>
+    </div>
+
+    <div class="chips" id="chips">
+      <button type="button" class="chip on" data-f="all">全部</button>
+      <button type="button" class="chip" data-f="mention">@我</button>
+      <button type="button" class="chip" data-f="reply">回复</button>
+      <button type="button" class="chip" data-f="like">赞</button>
+      <button type="button" class="chip" data-f="follow">关注</button>
+      <button type="button" class="chip" data-f="system">系统</button>
+    </div>
+
+    <div class="list" id="list">
+      <div class="empty">正在读取…</div>
+    </div>
+
+    <div class="acts">
+      <button id="check" class="btn primary" type="button">立即检查</button>
+      <button id="center" class="btn" type="button">消息中心</button>
+    </div>
+  </section>
+
   <!-- ================= AI 总结 ================= -->
   <section class="sec" id="sec-ai">
     <div class="head">
@@ -31,8 +62,6 @@
       <span class="label">模型</span>
       <select id="model" class="model-select"></select>
     </div>
-
-    <p class="tip" id="tip">在 Pickcat 帖子详情页的分隔线下方会显示 AI 总结面板。</p>
   </section>
 
   <!-- ================= 插件设置入口 ================= -->
