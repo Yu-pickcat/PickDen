@@ -88,3 +88,31 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
 }
+
+
+/* 品牌头：图标、名称、入口三者同一行 */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: var(--bg-elevated, rgba(255, 255, 255, .04));
+}
+
+.brand-mark { width: 22px; height: 22px; border-radius: 6px; flex: 0 0 auto; }
+
+.brand-name { font-size: 13px; font-weight: 600; letter-spacing: .01em; flex: 1 1 auto; }
+
+.brand-link {
+  flex: 0 0 auto;
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--brand, #fa322d);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
