@@ -628,9 +628,9 @@
   }
 
   /** 与 icons/logo.svg 同一套路径（64 口径）：粒子采样靠它重绘，不依赖跨源图片 */
-  // 字母 P + 笔尖，字怀是路径里的第二个子路径，按 evenodd 挖空
+  // 猫头剪影：两只耳朵 + 圆脑袋，两只眼睛按 evenodd 挖空
   const LOGO_HEAD = typeof Path2D === 'function'
-    ? new Path2D('M16.15 9.1H33.75A14.1 14.1 0 0 1 33.75 37.3H27.15C25.75 43.5 23.75 48.7 22.25 53.3Q21.65 54.9 21.05 53.3C19.75 49.3 18.15 44.9 16.15 41.5Z M33.75 16.6a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 1 0 0-13.2Z')
+    ? new Path2D('M13 10.5L19.5 21.5L25 16.5Z M39 16.5L44.5 21.5L51 10.5Z M17 29A15 15 0 1 1 47 29A15 15 0 1 1 17 29Z')
     : null;
 
   /** 按 WELCOME_FLOW 生成每一屏；只有第一屏带 is-on，后续只由按钮切换 */
@@ -1166,7 +1166,7 @@
     grad.addColorStop(1, '#d81510');
     octx.fillStyle = grad;
     // 字怀在路径内部，用 evenodd 挖空，和 SVG 的 fill-rule 保持一致
-    octx.fill(LOGO_HEAD, 'evenodd');
+    octx.fill(LOGO_HEAD);
 
     let data;
     try {
@@ -1590,6 +1590,14 @@
       });
     }
 
+    // 卡片内滚动区不显示轨道：站点全局滚动条样式带箭头，看起来像一根滑块，这里强制压掉
+    try {
+      const nosb = document.createElement('style');
+      nosb.id = 'pcg-nosb';
+      nosb.textContent = '.pcg-screens,.pcg-screens *{scrollbar-width:none!important;-ms-overflow-style:none!important}' +
+        '.pcg-screens::-webkit-scrollbar,.pcg-modal ::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}';
+      (document.head || document.documentElement).appendChild(nosb);
+    } catch (e) { /* noop */ }
     scrim.appendChild(modal);
     root.appendChild(scrim);
     welcomeEl = scrim;
