@@ -12,6 +12,24 @@ const VIA = { page: '已打开的页面', direct: '直连接口', window: '后�
 const MODE_NAME = { smart: '智能', page: '只读已开页面', direct: '只直连', window: '后台页兜底' };
 const MODE_SHORT = { page: '只读已开页面', direct: '只直连', window: '后台页' };
 
+/* 猫窝主题色：只动自己的强调色，站点配色不碰 */
+const ACCENTS = {
+  red: { brand: '#f0332c', hover: '#dc2420', grad: ['#fa443c', '#e72b24'], soft: 'rgba(240, 51, 44, .10)' },
+  orange: { brand: '#e8730f', hover: '#d2640a', grad: ['#ff9433', '#e06b12'], soft: 'rgba(232, 115, 15, .10)' },
+  cyan: { brand: '#0a9e9e', hover: '#088787', grad: ['#12bcbc', '#068d8d'], soft: 'rgba(10, 158, 158, .10)' },
+  violet: { brand: '#6f52e8', hover: '#5c40d2', grad: ['#8d72ff', '#6344e6'], soft: 'rgba(111, 82, 232, .10)' }
+};
+
+function applyAccent(token) {
+  const a = ACCENTS[token] || ACCENTS.red;
+  const r = document.documentElement.style;
+  r.setProperty('--brand', a.brand);
+  r.setProperty('--brand-hover', a.hover);
+  r.setProperty('--brand-grad', 'linear-gradient(180deg, ' + a.grad[0] + ', ' + a.grad[1] + ')');
+  r.setProperty('--brand-soft', a.soft);
+  r.setProperty('--signal', a.brand);
+}
+
 const el = {
   ver: document.getElementById('ver'),
   notifyDeps: document.getElementById('notifyDeps'),
@@ -29,6 +47,7 @@ const el = {
   swSiteSkin: document.getElementById('swSiteSkin'),
   swWidgets: document.getElementById('swWidgets'),
   colsSeg: document.getElementById('colsSeg'),
+  accentSeg: document.getElementById('accentSeg'),
   resetBoard: document.getElementById('resetBoard'),
   swBadgeCard: document.getElementById('swBadgeCard'),
   swBadgeSound: document.getElementById('swBadgeSound'),
@@ -127,6 +146,8 @@ function skinStyleNow() {
 
 function renderSettings(s) {
   settings = s;
+  markSeg(el.accentSeg, s.accent || 'red');
+  applyAccent(s.accent || 'red');
   markSeg(el.intervalSeg, s.intervalMin || 1);
   const mode = s.mode || 'smart';
   const chain = (Array.isArray(s.chain) && s.chain.length) ? s.chain : ['page', 'direct', 'window'];
@@ -348,6 +369,16 @@ el.colsSeg.addEventListener('click', function (e) {
   markSeg(el.colsSeg, v);
   save({ widgetCols: v });
   broadcast({ type: 'PD_SET_COLS', cols: v });
+});
+
+el.accentSeg.addEventListener('click', function (e) {
+  const b = e.target.closest('button');
+  if (!b || !b.dataset.v) return;
+  const v = b.dataset.v;
+  markSeg(el.accentSeg, v);
+  applyAccent(v);
+  save({ accent: v });
+  broadcast({ type: 'PD_SET_ACCENT', accent: v });
 });
 
 el.resetBoard.addEventListener('click', function () {
