@@ -99,7 +99,7 @@ function wsRender(items) {
     const row = document.createElement('label');
     row.className = 'field switch-row';
     const span = document.createElement('span');
-    span.textContent = (it.emoji ? it.emoji + ' ' : '') + it.name + '（' + (it.type === 'theme' ? '主题' : '插件') + '）';
+    span.textContent = it.name + '  ·  ' + (it.type === 'theme' ? '主题' : '插件');
     if (it.desc) {
       const small = document.createElement('span');
       small.className = 'note';
