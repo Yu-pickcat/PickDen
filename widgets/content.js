@@ -100,16 +100,6 @@
       normalize: normalizeTodo,
       render: renderTodo
     },
-    woodfish: {
-      name: '木鱼',
-      desc: '点一下，敲一声',
-      minSpan: { w: 1, h: 2 },
-      maxSpan: { w: 2, h: 3 },
-      defaultSpan: { w: 1, h: 2 },
-      settings: () => ({ count: 0 }),
-      normalize: normalizeWoodfish,
-      render: renderWoodfish
-    },
     feed: {
       name: '信息流速览',
       desc: '当前页面前五条帖子',
@@ -563,21 +553,6 @@
 
   // ---------- 2.5 待办 ----------
 
-  function normalizeWoodfish(raw) {
-    const n = Number(raw && raw.count) || 0;
-    return { count: Math.max(0, Math.min(99999, Math.floor(n))) };
-  }
-
-  function renderWoodfish(body, item) {
-    const n = (item.settings && item.settings.count) || 0;
-    body.innerHTML =
-      '<div class="pcw-widget pcw-woodfish">' +
-        '<button type="button" class="pcw-woodfish-btn" data-pcw-act="woodfish-hit" ' +
-          'aria-label="敲一下木鱼">木鱼</button>' +
-        '<div class="pcw-woodfish-count">已敲 <b data-wf-count>' + n + '</b> 下</div>' +
-      '</div>';
-  }
-
   function normalizeTodo(raw) {
     const src = raw && Array.isArray(raw.items) ? raw.items : [];
     const items = [];
@@ -1011,14 +986,9 @@
           type: 'notify',
           span: { w: 1, h: 2 },
           settings: { count: 0, fetchedAt: 0, error: '' }
-        },        {
-          id: 'woodfish-default',
-          type: 'woodfish',
-          span: { w: 1, h: 2 },
-          settings: { count: 0 }
         }
       ],
-      order: ['w:weather-default', 'w:countdown-default', 'w:notify-default', 'w:woodfish-default'],
+      order: ['w:weather-default', 'w:countdown-default', 'w:notify-default'],
       hidden: {}
     };
   }
@@ -2331,21 +2301,6 @@
       layoutSiteHandles();
       const menu = headerEl && headerEl.querySelector('.pcw-add-menu');
       if (menu) renderAddMenu(menu);
-      return;
-    }
-    if (act === 'woodfish-hit') {
-      e.preventDefault();
-      e.stopPropagation();
-      const card = btn.closest('.pcw-card');
-      const id = card && card.getAttribute('data-id');
-      const item = id ? findItem(id) : null;
-      if (!item) return;
-      item.settings.count = (Number(item.settings.count) || 0) + 1;
-      saveBoard();
-      const num = card.querySelector('[data-wf-count]');
-      if (num) num.textContent = item.settings.count;
-      btn.classList.add('is-hit');
-      setTimeout(() => btn.classList.remove('is-hit'), 180);
       return;
     }
     if (act === 'del') {
