@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "PickDen 猫窝",
-  "version": "1.0.0",
-  "version_name": "V1.0.0",
+  "version": "0.1.0",
+  "version_name": "V0.1.0",
   "description": "把 Pickcat 社区的几套扩展合进一个窝：关掉网页也能收通知、点通知直达那一楼；网页跟着换同一套皮；右边一栏小组件（天气 / 倒数日 / 便签 / 待办 / 木鱼 / 信息流速览 / 我的数据 / 未读通知 / 发帖热力图 / 快捷入口）；还有一块能甩脱手的工牌。",
   "permissions": ["alarms", "notifications", "storage"],
   "host_permissions": ["https://pickcat.dao3.fun/*", "https://api.open-meteo.com/*"],
