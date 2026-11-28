@@ -245,6 +245,12 @@ html[data-theme="dark"] #pcg-root .pcg-scrim {
   height: 0;
 }
 
+/* 卡片内部的滚动不显示任何轨道，避免看起来像一根滑块 */
+.pcg-screens { scrollbar-width: none; -ms-overflow-style: none; }
+.pcg-screens::-webkit-scrollbar { display: none; }
+.pcg-modal, .pcg-modal * { scrollbar-width: none; -ms-overflow-style: none; }
+.pcg-modal ::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none; }
+
 /* 多屏共用一张卡：只显示当前屏，高度随内容走，不预留空位 */
 .pcg-screen {
   display: none;
