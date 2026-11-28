@@ -5,7 +5,7 @@
  */
 import { streamChat, chat, LLMError, estimateMessagesTokens, estimateTokens } from './llm-client.js';
 import { getConfig, getCached, putCached, recordUsage } from '../shared/storage.js';
-import { sendTestNotification, showUpdateNotice, listRecentNotifications } from './notifications.js';
+import { sendTestNotification, showUpdateNotice, listRecentNotifications, checkNow } from './notifications.js';
 import { GUIDE_VERSION, GUIDE_KEYS, getProvider } from '../shared/constants.js';
 
 // 新手引导：首次安装写入初始状态；升级时只补未看过的步骤，不整段重播。
@@ -825,6 +825,20 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   // 设置页「发送测试通知」：验证 chrome.notifications 与系统通知权限
   if (msg && msg.type === 'notify-test') {
     sendTestNotification();
+    sendResponse({ ok: true });
+    return true;
+  }
+  // Popup 通知中心：立刻检查一次
+  if (msg && msg.type === 'notify-check') {
+    checkNow()
+      .then((res) => sendResponse(res))
+      .catch((err) => sendResponse({ ok: false, message: String((err && err.message) || err) }));
+    return true;
+  }
+  // 打开一条通知对应的帖子
+  if (msg && msg.type === 'notify-open') {
+    const url = String(msg.url || '');
+    if (/^https:\/\/pickcat\.dao3\.fun\//.test(url)) chrome.tabs.create({ url });
     sendResponse({ ok: true });
     return true;
   }
