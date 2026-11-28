@@ -1,4 +1,4 @@
-/* 增强层设置 · 并入底座设置页（原 Plus / PRO 功能 + 工坊主题） */
+﻿/* 增强层设置 · 并入底座设置页（原 Plus / PRO 功能 + 工坊主题） */
 const KEY = 'pdPlus';
 const DEFAULTS = { bg: '', mask: true, cursor: 'default', hideCat: true, shortcuts: true, theme: 'none' };
 const CURSORS = [
@@ -68,7 +68,7 @@ function init() {
   $('boostHideCat').addEventListener('change', (e) => save({ hideCat: e.target.checked }));
   $('boostShortcuts').addEventListener('change', (e) => save({ shortcuts: e.target.checked }));
   $('boostCursor').addEventListener('change', (e) => save({ cursor: e.target.value }));
-  $('boostTheme').addEventListener('change', (e) => save({ theme: e.target.value }));
+$('boostTheme').addEventListener('change', (e) => save({ theme: e.target.value }));
 }
 
 init();
@@ -132,7 +132,7 @@ function wsInit() {
       const items = (data && data.items) || [];
       chrome.storage.local.get(WS_KEY, (res) => {
         const s = (res && res[WS_KEY]) || {};
-        wsState = { themes: s.themes || ['theme-mint'], plugins: s.plugins || [] };
+        wsState = { themes: s.themes || [], plugins: s.plugins || [] };
         wsRender(items);
         $('wsNote').textContent = (wsState.themes.length + wsState.plugins.length)
           ? '已启用 ' + (wsState.themes.length + wsState.plugins.length) + ' 项；刷新站点页面生效。'
