@@ -256,6 +256,7 @@ export async function listRecentNotifications(limit) {
         if (time > 0 && time < 1e12) time *= 1000;   // 兼容秒级时间戳
         all.push({
           id: item.id,
+          type: item.type || '',
           host: hostName,
           verb: info.verb,
           body: info.body,
@@ -273,6 +274,12 @@ export async function listRecentNotifications(limit) {
 }
 
 // ============================ 调度与监听 ============================
+
+/** Popup「立即检查」：立刻轮询一次并回传最新列表 */
+export async function checkNow() {
+  await pollOnce();
+  return listRecentNotifications(8);
+}
 
 async function schedule() {
   const cfg = await getCfg();
