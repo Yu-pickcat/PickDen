@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "PickDen 猫窝",
+  "version": "1.0.0",
+  "version_name": "V1.0.0",
+  "description": "把 Pickcat 社区的几套扩展合进一个窝：关掉网页也能收通知、点通知直达那一楼；网页跟着换同一套皮；右边一栏小组件（天气 / 倒数日 / 便签 / 待办 / 木鱼 / 信息流速览 / 我的数据 / 未读通知 / 发帖热力图 / 快捷入口）；还有一块能甩脱手的工牌。",
+  "permissions": ["alarms", "notifications", "storage"],
+  "host_permissions": ["https://pickcat.dao3.fun/*", "https://api.open-meteo.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "PickDen 猫窝",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "24": "icons/icon24.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "64": "icons/icon64.png",
+      "96": "icons/icon96.png",
+      "128": "icons/icon128.png",
+      "192": "icons/icon192.png",
+      "256": "icons/icon256.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "24": "icons/icon24.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "64": "icons/icon64.png",
+    "96": "icons/icon96.png",
+    "128": "icons/icon128.png",
+    "192": "icons/icon192.png",
+    "256": "icons/icon256.png"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://pickcat.dao3.fun/*"],
+      "js": ["content.js", "widgets.js", "badge.js"],
+      "css": ["widgets.css", "badge.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["site-skin.css"],
+      "matches": ["https://pickcat.dao3.fun/*"]
+    }
+  ]
+}
