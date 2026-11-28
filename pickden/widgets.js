@@ -57,6 +57,29 @@
     });
   }
 
+  /* ---------- 主题色：只换猫窝自己的强调色，站点配色不碰 ---------- */
+
+  var ACCENTS = {
+    red: '#fa322d',
+    orange: '#f58220',
+    cyan: '#0aa6a6',
+    violet: '#7a5cff'
+  };
+
+  function rgba(hex, a) {
+    var v = hex.replace('#', '');
+    return 'rgba(' + parseInt(v.slice(0, 2), 16) + ', ' + parseInt(v.slice(2, 4), 16) + ', ' + parseInt(v.slice(4, 6), 16) + ', ' + a + ')';
+  }
+
+  function applyAccent(token) {
+    var c = ACCENTS[token] || ACCENTS.red;
+    var r = document.documentElement.style;
+    r.setProperty('--pd-brand', c);
+    r.setProperty('--pd-brand-soft', rgba(c, .10));
+    r.setProperty('--pd-b-brand', c);
+    r.setProperty('--pd-b-soft', rgba(c, .10));
+  }
+
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
   function dayKey(d) {
@@ -919,8 +942,10 @@
       var s = (got[0] && typeof got[0] === 'object') ? got[0] : {};
       settings = {
         widgetsOn: s.widgetsOn !== false,
-        widgetCols: Number(s.widgetCols) === 1 ? 1 : 2
+        widgetCols: Number(s.widgetCols) === 1 ? 1 : 2,
+        accent: s.accent || 'red'
       };
+      applyAccent(settings.accent);
 
       var saved = got[1];
       if (saved && typeof saved === 'object') {
@@ -942,6 +967,10 @@
         var wasOn = settings.widgetsOn;
         settings.widgetsOn = s.widgetsOn !== false;
         settings.widgetCols = Number(s.widgetCols) === 1 ? 1 : 2;
+        if (s.accent && s.accent !== settings.accent) {
+          settings.accent = s.accent;
+          applyAccent(s.accent);
+        }
         if (!settings.widgetsOn && wasOn) unmount();
         else if (settings.widgetsOn && !mounted && boardReady) mount();
         else applyVisibility();
@@ -963,6 +992,12 @@
         board.cols = Number(msg.cols) === 1 ? 1 : 2;
         saveBoard();
         if (mounted) renderGrid();
+        sendResponse({ ok: true });
+        return false;
+      }
+      if (msg && msg.type === 'PD_SET_ACCENT') {
+        settings.accent = msg.accent || 'red';
+        applyAccent(settings.accent);
         sendResponse({ ok: true });
         return false;
       }
