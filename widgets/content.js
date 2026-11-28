@@ -845,11 +845,13 @@
           '<button type="button" class="pcw-icon-btn" data-pcw-act="notify-refresh" ' +
             'title="刷新" aria-label="刷新未读通知">' + ICONS.refresh + '</button>' +
         '</div>' +
-        '<div class="pcw-notify-main">' +
-          '<b class="pcw-notify-count' + (count ? '' : ' is-zero') + '">' +
-            (s.error ? '—' : formatNum(count)) + '</b>' +
-          '<span class="pcw-caption">条未读</span>' +
-        '</div>' +
+        (s.error
+          ? '<div class="pcw-notify-main is-off"><span class="pcw-caption">未登录，登录后显示未读数</span></div>'
+          : '<div class="pcw-notify-main">' +
+            '<b class="pcw-notify-count' + (count ? '' : ' is-zero') + '">' +
+              formatNum(count) + '</b>' +
+            '<span class="pcw-caption">条未读</span>' +
+            '</div>') +
         '<a class="pcw-notify-link" href="/notifications">查看通知</a>' +
       '</div>';
   }
@@ -1005,13 +1007,18 @@
           settings: { items: [] }
         },
         {
+          id: 'notify-default',
+          type: 'notify',
+          span: { w: 1, h: 2 },
+          settings: { count: 0, fetchedAt: 0, error: '' }
+        },        {
           id: 'woodfish-default',
           type: 'woodfish',
           span: { w: 1, h: 2 },
           settings: { count: 0 }
         }
       ],
-      order: ['w:weather-default', 'w:countdown-default', 'w:woodfish-default'],
+      order: ['w:weather-default', 'w:countdown-default', 'w:notify-default', 'w:woodfish-default'],
       hidden: {}
     };
   }
