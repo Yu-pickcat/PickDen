@@ -125,20 +125,18 @@
       ).join('');
     document.documentElement.appendChild(dock);
     ensureStyle('pd-plus-dock-css').textContent = `
-      #pd-plus-dock{position:fixed;left:16px;bottom:14px;z-index:2147483000;display:flex;align-items:center;gap:2px;
-        padding:6px 8px;border-radius:14px;background:rgba(20,20,20,.66);backdrop-filter:blur(14px);
-        -webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);
-        box-shadow:0 6px 20px rgba(0,0,0,.28);
-        font:500 11px/1.2 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#e8e8e8;
-        opacity:.72;transition:opacity .18s ease}
-      #pd-plus-dock:hover{opacity:1}
-      #pd-plus-dock .pd-dock-title{color:#8f8f8f;letter-spacing:.12em;padding:0 4px;font-size:10.5px}
-      #pd-plus-dock .pd-dock-item{display:flex;align-items:center;gap:4px;padding:4px 7px;border-radius:9px;
-        text-decoration:none;color:#ddd;transition:background .15s ease}
-      #pd-plus-dock .pd-dock-item:hover{background:rgba(255,255,255,.1)}
-      #pd-plus-dock img{width:16px;height:16px;object-fit:contain}
-      #pd-plus-dock .pd-dock-title, #pd-plus-dock span{display:none;font-size:10.5px;letter-spacing:.01em}
-      #pd-plus-dock:hover .pd-dock-title, #pd-plus-dock:hover span{display:inline}
+#pd-plus-dock{position:fixed;left:10px;bottom:96px;z-index:2147483000;display:flex;flex-direction:column;
+  align-items:center;gap:2px;padding:5px;border-radius:12px;background:rgba(18,18,20,.78);
+  backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+  border:1px solid rgba(255,255,255,.08);box-shadow:0 6px 18px rgba(0,0,0,.26);
+  opacity:.82;transition:opacity .16s ease}
+#pd-plus-dock:hover{opacity:1}
+#pd-plus-dock .pd-dock-title{display:none}
+#pd-plus-dock .pd-dock-item{display:flex;align-items:center;justify-content:center;width:26px;height:26px;
+  border-radius:8px;text-decoration:none;color:#ddd;transition:background .15s ease}
+#pd-plus-dock .pd-dock-item:hover{background:rgba(255,255,255,.12)}
+#pd-plus-dock img{width:16px;height:16px;object-fit:contain}
+#pd-plus-dock span{display:none}
     `;
   }
 
