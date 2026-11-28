@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "note": "PickDen 猫窝内置工坊清单：两个主题与两个插件，来自 PICKCAT Plus 的工坊内置包。主题是纯 CSS，插件在沙盒里跑。",
+  "items": [
+    {
+      "id": "theme-halloween",
+      "type": "theme",
+      "name": "万圣夜惊魂",
+      "emoji": "🎃",
+      "desc": "南瓜橙描边、月亮与蝙蝠剪影铺满夜色，滚动条与选中文字一起换色。",
+      "mode": "dark",
+      "css": "plus/themes/halloween.css",
+      "htmlClass": "pickcat-theme-halloween",
+      "bg": "radial-gradient(340px 240px at 84% 12%, #ffe9bd 0%, #ffd98f 30%, rgba(255,217,143,.18) 58%, transparent 70%), radial-gradient(700px 500px at 84% 10%, rgba(124,58,237,.55), transparent 62%), linear-gradient(180deg,#12071e 0%,#1a0b2e 60%,#0d0416 100%)"
+    },
+    {
+      "id": "theme-mint",
+      "type": "theme",
+      "name": "薄荷海",
+      "emoji": "🌿",
+      "desc": "青色细线与冷绿微光，安静的一版配色。",
+      "mode": "dark",
+      "css": "plus/themes/mint.css",
+      "htmlClass": "pickcat-theme-mint"
+    },
+    {
+      "id": "ai-summary",
+      "type": "plugin",
+      "name": "AI 总结",
+      "emoji": "✨",
+      "desc": "在帖子页加一个「AI 总结」按钮，读正文后按你填的 Key 调模型出摘要。",
+      "file": "plus/packs/ai-summary.js",
+      "hosts": ["https://api.deepseek.com/*", "https://api.openai.com/*", "https://dashscope.aliyuncs.com/*", "https://api.moonshot.cn/*", "https://open.bigmodel.cn/*", "https://api.siliconflow.cn/*"]
+    },
+    {
+      "id": "security-lab",
+      "type": "plugin",
+      "name": "安全实验台",
+      "emoji": "🛡️",
+      "desc": "演示沙盒能力边界：读取当前帖子文本、写插件私有存储、弹卡片，全程不碰你的账号。",
+      "file": "plus/packs/security-lab.js",
+      "hosts": []
+    }
+  ]
+}

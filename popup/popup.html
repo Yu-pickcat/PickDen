@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="system">
+<head>
+  <meta charset="UTF-8" />
+  <title>PickDen 猫窝</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- ================= AI 总结 ================= -->
+  <section class="sec" id="sec-ai">
+    <div class="head">
+      <span class="logo">AI 总结</span>
+      <label class="switch">
+        <input type="checkbox" id="enabled" />
+        <span class="track"><span class="knob"></span></span>
+      </label>
+    </div>
+
+    <div class="row">
+      <span class="label">服务商</span>
+      <span class="value" id="provider">—</span>
+    </div>
+    <div class="row">
+      <span class="label">模型</span>
+      <select id="model" class="model-select"></select>
+    </div>
+
+    <p class="tip" id="tip">在 Pickcat 帖子详情页的分隔线下方会显示 AI 总结面板。</p>
+  </section>
+
+  <!-- ================= 插件设置入口 ================= -->
+  <section class="sec" id="sec-settings">
+    <div class="foot">
+      <button id="openPluginOptions" class="btn">打开插件设置</button>
+    </div>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

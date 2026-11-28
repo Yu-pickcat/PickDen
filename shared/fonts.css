@@ -1,0 +1,41 @@
+/**
+ * 鸿蒙字体（HarmonyOS Sans）——扩展自有界面统一字体
+ *
+ * 供设置页、弹窗等扩展页面 @import 使用；
+ * 字体文件随扩展分发（fonts/*.woff2），本地加载，不发任何网络请求。
+ *
+ * 用的是官方可变字体（VF，wght 轴 40–900）：一个文件覆盖全部字重，
+ * 所以每种语言只声明一条 @font-face，font-weight 写成区间。
+ * SC 那份已包含繁体字形，不再单独带 TC 文件。
+ */
+
+@font-face {
+  font-family: "HarmonyOS Sans";
+  font-style: normal;
+  font-weight: 40 900;
+  font-display: swap;
+  src: url("../fonts/HarmonyOS_Sans_VF.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "HarmonyOS Sans";
+  font-style: italic;
+  font-weight: 40 900;
+  font-display: swap;
+  src: url("../fonts/HarmonyOS_Sans_VF_Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "HarmonyOS Sans SC";
+  font-style: normal;
+  font-weight: 40 900;
+  font-display: swap;
+  src: url("../fonts/HarmonyOS_Sans_SC_VF.woff2") format("woff2");
+}
+
+:root {
+  --font-harmony: "HarmonyOS Sans", "HarmonyOS Sans SC",
+    system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
