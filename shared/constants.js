@@ -173,7 +173,7 @@ export const NOTIFY_CONFIG_KEY = 'pco_notify';
 export const NOTIFY_STATE_KEY = 'pco_notify_state';
 
 export const NOTIFY_DEFAULTS = {
-  enabled: false,
+  enabled: true,
   intervalMinutes: 2,
   hosts: { pickcat: true, cdsq: true },
   // 通知类型开关：关掉的类型只累计站内未读，不再弹系统通知
