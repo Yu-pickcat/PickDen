@@ -4,6 +4,7 @@
  *   2. 专属鼠标指针（Plus 内置 4 套）
  *   3. 隐藏站点装饰大猫（Plus）
  *   4. 创作快捷入口：Kitten4 / Kitten3 / BoxPlay / MOSS（Plus 2.6 的四个入口）
+ *   5. 磨砂玻璃观感（Plus PRO 的材质方向）
  * 配置只存在 chrome.storage.local 的 pdPlus 里，全部开关默认关闭。
  */
 (() => {
@@ -16,6 +17,7 @@
     cursor: 'default',
     hideCat: true,
     shortcuts: true,
+    
     theme: 'none'
   };
 
@@ -124,7 +126,8 @@
     document.documentElement.appendChild(dock);
     ensureStyle('pd-plus-dock-css').textContent = `
 #pd-plus-dock{position:fixed;left:10px;bottom:96px;z-index:2147483000;display:flex;flex-direction:column;
-  align-items:center;gap:2px;padding:5px;border-radius:12px;background:rgba(18,18,20,.94);
+  align-items:center;gap:2px;padding:5px;border-radius:12px;background:rgba(18,18,20,.78);
+  backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
   border:1px solid rgba(255,255,255,.08);box-shadow:0 6px 18px rgba(0,0,0,.26);
   opacity:.82;transition:opacity .16s ease}
 #pd-plus-dock:hover{opacity:1}
