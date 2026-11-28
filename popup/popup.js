@@ -73,6 +73,11 @@ $('model').addEventListener('change', async (e) => {
   config = await patchConfig({ model: e.target.value });
 });
 
+$('openForum').addEventListener('click', () => {
+  chrome.tabs.create({ url: 'https://pickcat.dao3.fun/' });
+  window.close();
+});
+
 $('openPluginOptions').addEventListener('click', () => {
   chrome.runtime.openOptionsPage();
   window.close();
