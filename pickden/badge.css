@@ -1,0 +1,287 @@
+/* PickDen 猫窝 · 工牌样式：一条绳子 + 一张证件卡，能甩、能翻面、能挂小鱼干 */
+
+.pd-badge-host {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  pointer-events: none;
+  font-family: inherit;
+}
+
+.pd-badge-host[data-pd-theme="light"] {
+  --pd-b-card: rgba(255, 255, 255, .94);
+  --pd-b-border: rgba(22, 24, 30, .12);
+  --pd-b-ink: #17181c;
+  --pd-b-ink-2: #4a4d55;
+  --pd-b-faint: #8b8f99;
+  --pd-b-brand: #fa322d;
+  --pd-b-soft: rgba(250, 50, 45, .10);
+  --pd-b-line: rgba(22, 24, 30, .07);
+  --pd-b-hover: rgba(22, 24, 30, .05);
+  --pd-b-rope: rgba(22, 24, 30, .26);
+}
+
+.pd-badge-host[data-pd-theme="dark"] {
+  --pd-b-card: rgba(28, 29, 34, .94);
+  --pd-b-border: rgba(255, 255, 255, .12);
+  --pd-b-ink: #f2f3f5;
+  --pd-b-ink-2: #b9bcc4;
+  --pd-b-faint: #858993;
+  --pd-b-brand: #ff5b54;
+  --pd-b-soft: rgba(255, 91, 84, .16);
+  --pd-b-line: rgba(255, 255, 255, .08);
+  --pd-b-hover: rgba(255, 255, 255, .07);
+  --pd-b-rope: rgba(255, 255, 255, .3);
+}
+
+.pd-badge-host.pd-badge-off { display: none; }
+
+.pd-badge-wrap {
+  position: fixed;
+  left: 26px;
+  top: 0;
+  width: 132px;
+  transform-origin: 50% 0;
+  will-change: transform;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pd-badge-wrap.pd-badge-grab { cursor: grabbing; }
+
+/* ---------- 绳子 ---------- */
+
+.pd-badge-rope {
+  position: relative;
+  width: 2px;
+  height: 36px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, var(--pd-b-rope), transparent 92%);
+  border-radius: 2px;
+}
+
+.pd-badge-knot {
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--pd-b-border);
+  background: var(--pd-b-card);
+  box-shadow: 0 2px 6px -4px rgba(0, 0, 0, .5);
+}
+
+.pd-fish {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%) rotate(-12deg) scale(.6);
+  font-size: 15px;
+  opacity: 0;
+  transition: opacity .3s ease, transform .3s cubic-bezier(.2, .9, .25, 1);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .18));
+}
+.pd-fish.pd-fish-on {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+}
+
+/* ---------- 卡片 ---------- */
+
+.pd-badge-card {
+  position: relative;
+  width: 132px;
+  height: 176px;
+  transform-style: preserve-3d;
+  transition: transform .5s cubic-bezier(.2, .9, .25, 1);
+}
+.pd-badge-card[data-face="back"] { transform: rotateY(180deg); }
+
+.pd-badge-face {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 11px 10px 10px;
+  border-radius: 16px;
+  border: 1px solid var(--pd-b-border);
+  background: var(--pd-b-card);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: 0 18px 40px -28px rgba(15, 17, 24, .75), inset 0 1px 0 rgba(255, 255, 255, .55);
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.pd-badge-front::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--pd-b-brand), rgba(250, 50, 45, .35));
+}
+
+.pd-badge-back { transform: rotateY(180deg); }
+
+.pd-badge-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pd-badge-brand {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--pd-b-brand);
+  text-transform: uppercase;
+}
+
+.pd-badge-x {
+  margin-left: auto;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--pd-b-faint);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  padding: 1px 3px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .14s ease, color .14s ease;
+}
+.pd-badge-x:hover { background: var(--pd-b-hover); color: var(--pd-b-ink); }
+
+.pd-badge-name {
+  margin-top: 7px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--pd-b-ink);
+  letter-spacing: .04em;
+}
+
+.pd-badge-num {
+  margin-top: 6px;
+  font-size: 34px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -.03em;
+  color: var(--pd-b-ink);
+  font-variant-numeric: tabular-nums;
+}
+.pd-badge-num.pd-badge-hot { color: var(--pd-b-brand); }
+
+.pd-badge-cap {
+  font-size: 10.5px;
+  color: var(--pd-b-faint);
+  margin-top: 2px;
+}
+
+.pd-badge-streak {
+  margin-top: auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--pd-b-line);
+  background: var(--pd-b-soft);
+  color: var(--pd-b-ink-2);
+  font-size: 10px;
+  letter-spacing: .02em;
+}
+
+.pd-badge-flip {
+  appearance: none;
+  margin-top: 7px;
+  width: 100%;
+  padding: 5px 0;
+  border-radius: 9px;
+  border: 1px solid var(--pd-b-line);
+  background: transparent;
+  color: var(--pd-b-ink-2);
+  font: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: color .14s ease, border-color .14s ease, background .14s ease;
+}
+.pd-badge-flip:hover { color: var(--pd-b-brand); border-color: var(--pd-b-brand); background: var(--pd-b-soft); }
+
+.pd-badge-back-title {
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--pd-b-ink);
+}
+
+.pd-badge-theme {
+  margin-top: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+
+.pd-badge-tbtn {
+  appearance: none;
+  width: 100%;
+  padding: 5px 0;
+  border-radius: 9px;
+  border: 1px solid var(--pd-b-line);
+  background: transparent;
+  color: var(--pd-b-ink-2);
+  font: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: color .14s ease, border-color .14s ease, background .14s ease;
+}
+.pd-badge-tbtn:hover { color: var(--pd-b-brand); border-color: var(--pd-b-brand); background: var(--pd-b-soft); }
+
+.pd-badge-back-tip {
+  margin-top: 7px;
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: var(--pd-b-faint);
+  text-align: center;
+}
+
+/* ---------- 挂回 ---------- */
+
+.pd-badge-rehang {
+  position: fixed;
+  z-index: 2147482001;
+  right: 28px;
+  bottom: 34px;
+  appearance: none;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--pd-b-border);
+  background: var(--pd-b-card);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  color: var(--pd-b-ink-2);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(8px) scale(.94);
+  transition: opacity .22s ease, transform .22s cubic-bezier(.2, .9, .25, 1);
+  box-shadow: 0 14px 30px -22px rgba(15, 17, 24, .7);
+}
+.pd-badge-rehang.pd-show { opacity: 1; transform: translateY(0) scale(1); }
+.pd-badge-rehang:hover { color: var(--pd-b-brand); border-color: var(--pd-b-brand); }
+
+@media (max-width: 1023px) {
+  .pd-badge-wrap, .pd-badge-rehang { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-badge-card, .pd-fish, .pd-badge-rehang { transition: none !important; }
+}
