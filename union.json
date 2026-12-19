@@ -1,0 +1,25 @@
+{
+  "union": "pickcat-adds-union",
+  "spec": "1.0",
+  "pluginId": "shequ.pickcat.pickden",
+  "publisherId": "kh_68047945",
+  "name": { "zh-CN": "PickDen 猫窝", "en": "PickDen" },
+  "version": "0.6.2",
+  "extensionIds": ["kchpomplgocbobgkmloifcaobkpnnnkg"],
+  "compat": { "pickcat": ">=2.3.0 <3.0.0", "browsers": ["chrome>=120"] },
+  "capabilities": ["panel", "inject-ui"],
+  "permissionsRationale": {
+    "storage": "保存布局偏好、通知设置与 AI 密钥，只存在本机 chrome.storage.local",
+    "notifications": "新消息提醒与版本更新提示，用户可在设置里关闭",
+    "alarms": "定时轮询新消息与检查更新，不用于其它后台行为",
+    "scripting": "在 pickcat/cdsq 两个站点注入增强界面（浮层、编辑器、通知皮肤）",
+    "downloads": "自动更新开启时把新版 zip 与 SHA256 校验文件下载到本机下载目录，默认关闭"
+  },
+  "unionClient": { "version": "1.0.0", "handshake": true, "telemetry": "opt-in" },
+  "update": { "channel": "github", "url": "https://github.com/Yu-pickcat/PickDen/releases" },
+  "links": {
+    "homepage": "https://github.com/Yu-pickcat/PickDen",
+    "support": "https://github.com/Yu-pickcat/PickDen/issues",
+    "privacyPolicy": "https://github.com/Yu-pickcat/PickDen/blob/main/PRIVACY.md"
+  }
+}
